@@ -1,0 +1,30 @@
+erDiagram
+    category ||--o{ product : "包含"
+    product  ||--o{ stock_record : "产生流水"
+
+    CATEGORY {
+        BIGINT id PK
+        VARCHAR name
+        VARCHAR code UK
+        TINYINT deleted
+    }
+
+    PRODUCT {
+        BIGINT id PK
+        VARCHAR name
+        VARCHAR sku UK
+        BIGINT category_id FK
+        DECIMAL price
+        INT stock
+        TINYINT deleted
+    }
+
+    STOCK_RECORD {
+        BIGINT id PK
+        BIGINT product_id FK
+        VARCHAR record_type "IN/OUT"
+        INT quantity
+        INT before_stock
+        INT after_stock
+        VARCHAR operator
+    }

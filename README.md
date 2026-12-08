@@ -1,71 +1,62 @@
-# Spring Boot 3 基础脚手架（第 2 周个人脚手架）
+# 库存出入库管理系统（第 3 周）
 
-统一响应、全局异常、参数校验、OpenAPI 接口文档、JUnit 5 / MockMvc 测试。
+Spring Boot 3 + MySQL + MyBatis-Plus，含分页、事务、统一响应、参数校验、OpenAPI。
 
 ## 技术栈
-
-- Java 17+、Spring Boot 3.3、Maven
-- springdoc-openapi（Swagger UI）
-- Bean Validation、JUnit 5 / MockMvc
+- Java 21 / Spring Boot 3.5.16
+- MySQL 8.0 + MyBatis-Plus 3.5.9
+- 测试用 H2 内存库（MODE=MySQL），不污染本机 MySQL
 
 ## 快速开始
 
+### 1. 建库建表
 ```bash
-# 要求：JDK 17+、Maven 3.9+
-mvn clean package
+"C:/Mysql/mysql-8.0.21-winx64/bin/mysql.exe" -u root -p < init.sql
+```
+验证：
+```bash
+"C:/Mysql/mysql-8.0.21-winx64/bin/mysql.exe" -u root -p -e "SHOW TABLES FROM warehouse;"
+```
+应看到 category / product / stock_record 三张表。
+
+### 2. 启动
+```bash
+# 把你的 MySQL root 密码放进环境变量（Windows PowerShell）
+$env:DB_PASSWORD = "你的密码"
 mvn spring-boot:run
 ```
+启动后：Swagger UI 在 http://localhost:8080/swagger-ui.html
 
-启动后访问：
-
-- Swagger 接口文档：<http://localhost:8080/swagger-ui.html>
-- OpenAPI JSON：<http://localhost:8080/v3/api-docs>
-
-## 接口示例
-
-| 方法 | 路径 | 说明 |
-|---|---|---|
-| POST | `/api/tasks` | 新增任务（title 必填，≤50 字） |
-| GET | `/api/tasks` | 任务列表 |
-| GET | `/api/tasks/{id}` | 任务详情（不存在返回 404） |
-| PUT | `/api/tasks/{id}` | 修改任务 |
-| DELETE | `/api/tasks/{id}` | 删除任务 |
-
-新增任务示例：
-
-```bash
-curl -X POST http://localhost:8080/api/tasks \
-  -H "Content-Type: application/json" \
-  -d '{"title": "学习Spring Boot", "description": "第2周任务"}'
-```
-
-统一响应格式：
-
-```json
-{"code": 0, "message": "success", "data": {...}}
-```
-
-## 目录结构
-
-```
-src/main/java/com/example/scaffold
-├── ScaffoldApplication.java   # 启动类
-├── common                     # 统一响应 / 业务异常 / 全局异常处理
-│   ├── ApiResponse.java
-│   ├── BusinessException.java
-│   └── GlobalExceptionHandler.java
-└── task                       # 任务模块（Controller / Service / DTO / Entity）
-    ├── TaskController.java
-    ├── TaskService.java
-    ├── Task.java
-    ├── TaskCreateRequest.java
-    └── TaskUpdateRequest.java
-```
-
-## 运行测试
-
+### 3. 跑测试（不需要 MySQL，用 H2）
 ```bash
 mvn test
 ```
 
-测试覆盖：正常新增/修改/删除/列表、参数错误（400）、数据不存在（404）。
+## 接口清单（8 个）
+
+| # | 方法 | 路径 | 说明 |
+|---|------|------|------|
+| 1 | POST | /api/products | 新增商品 |
+| 2 | GET | /api/products/{id} | 查询单个 |
+| 3 | GET | /api/products?pageNo=1&pageSize=10 | 分页列表 |
+| 4 | PUT | /api/products/{id} | 修改商品 |
+| 5 | DELETE | /api/products/{id} | 逻辑删除 |
+| 6 | POST | /api/products/{id}/stock-in | 入库 |
+| 7 | POST | /api/products/{id}/stock-out | 出库（库存不足校验） |
+| 8 | GET | /api/stock-records?pageNo=1&pageSize=10 | 流水分页查询 |
+
+统一响应格式：`{ "code": 0, "message": "success", "data": ... }`
+
+## 表结构
+- `category`：商品分类
+- `product`：商品，stock 字段存当前库存
+- `stock_record`：出入库流水，只增不改，记录 before/after 库存
+
+ER 图见 `docs/er-diagram.mmd`。
+
+## 事务说明
+入库 / 出库在 `ProductService` 上标了 `@Transactional`：改库存和写流水两步要么都成功，要么都回滚。
+出库时若库存不足抛 `InsufficientStockException`，事务回滚，不会留下流水。
+
+## 测试
+`ProductServiceTest` 共 8 个测试，覆盖增删改查、分页、入库、出库、库存不足、事务回滚。
