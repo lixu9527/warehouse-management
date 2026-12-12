@@ -61,6 +61,18 @@ CREATE TABLE IF NOT EXISTS stock_record (
     KEY idx_record_product (product_id),
     KEY idx_record_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='出入库流水表';
+-- 4. 供应商表
+CREATE TABLE IF NOT EXISTS supplier (
+    id           BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    name         VARCHAR(128) NOT NULL COMMENT '供应商名称',
+    contact_name VARCHAR(64)  DEFAULT NULL COMMENT '联系人',
+    phone        VARCHAR(32)  DEFAULT NULL COMMENT '联系电话',
+    deleted      TINYINT      NOT NULL DEFAULT 0 COMMENT '逻辑删除：0正常 1删除',
+    created_at   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_at   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
+                              ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='供应商表';
 
 -- ------------------------------------------------------------
 -- 测试数据

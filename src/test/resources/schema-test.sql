@@ -40,3 +40,12 @@ CREATE TABLE IF NOT EXISTS stock_record (
     created_at   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id)
 );
+CREATE TABLE IF NOT EXISTS supplier (
+    id           BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name         VARCHAR(128) NOT NULL,
+    contact_name VARCHAR(64),
+    phone        VARCHAR(32),
+    deleted      TINYINT NOT NULL DEFAULT 0,
+    created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
