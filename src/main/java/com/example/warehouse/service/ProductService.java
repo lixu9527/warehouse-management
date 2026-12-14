@@ -37,6 +37,7 @@ public class ProductService {
         p.setUnit(req.getUnit());
         p.setPrice(req.getPrice());
         p.setStock(req.getStock() == null ? 0 : req.getStock());
+        p.setStatus(1); // 新增商品默认上架
         productMapper.insert(p);
         return p;
     }
@@ -78,6 +79,20 @@ public class ProductService {
         return p;
     }
 
+    /**
+     * 修改商品上下架状态（第 4 周新增）。
+     * status 只允许 1（上架）或 0（下架）。
+     */
+    public Product changeStatus(Long id, Integer status) {
+        if (status == null || (status != 0 && status != 1)) {
+            throw new IllegalArgumentException("状态只能是 1(上架) 或 0(下架)");
+        }
+        Product p = getById(id);
+        p.setStatus(status);
+        productMapper.updateById(p);
+        return p;
+    }
+
     /** 删除（逻辑删除，因为 Product.deleted 标了 @TableLogic） */
     public void delete(Long id) {
         getById(id);
@@ -109,6 +124,10 @@ public class ProductService {
     @Transactional(rollbackFor = Exception.class)
     public StockRecord stockOut(Long productId, StockChangeRequest req) {
         Product p = getById(productId);
+        // 业务校验：已下架的商品不允许出库
+        if (Integer.valueOf(0).equals(p.getStatus())) {
+            throw new IllegalArgumentException("商品已下架，不能出库：id=" + productId);
+        }
         int before = p.getStock();
         if (before < req.getQuantity()) {
             throw new InsufficientStockException(

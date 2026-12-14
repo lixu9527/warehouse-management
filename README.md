@@ -32,7 +32,7 @@ mvn spring-boot:run
 mvn test
 ```
 
-## 接口清单（9 个）
+## 接口清单（10 个）
 
 | # | 方法 | 路径 | 说明 |
 |---|------|------|------|
@@ -45,6 +45,7 @@ mvn test
 | 7 | POST | /api/products/{id}/stock-out | 出库（库存不足校验） |
 | 8 | GET | /api/stock-records?pageNo=1&pageSize=10 | 流水分页查询 |
 | 9 | GET | /api/products/with-category | 联表查询：商品 + 分类名称（第 4 周） |
+| 10 | PATCH | /api/products/{id}/status | 上下架状态修改（第 4 周，下架商品禁止出库） |
 
 统一响应格式：`{ "code": 0, "message": "success", "data": ... }`
 

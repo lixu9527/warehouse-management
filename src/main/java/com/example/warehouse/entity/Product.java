@@ -17,6 +17,9 @@ public class Product {
     private BigDecimal price;
     private Integer stock;
 
+    /** 状态：1 上架（可出入库） 0 下架（停用） */
+    private Integer status;
+
     @TableLogic
     private Integer deleted;
 
@@ -45,6 +48,8 @@ public class Product {
     public void setPrice(BigDecimal price) { this.price = price; }
     public Integer getStock() { return stock; }
     public void setStock(Integer stock) { this.stock = stock; }
+    public Integer getStatus() { return status; }
+    public void setStatus(Integer status) { this.status = status; }
     public Integer getDeleted() { return deleted; }
     public void setDeleted(Integer deleted) { this.deleted = deleted; }
     public LocalDateTime getCreatedAt() { return createdAt; }

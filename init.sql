@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS product (
     unit        VARCHAR(16)  DEFAULT NULL            COMMENT '单位：个/箱/件',
     price       DECIMAL(10,2) NOT NULL DEFAULT 0.00  COMMENT '单价',
     stock       INT          NOT NULL DEFAULT 0      COMMENT '当前库存数量',
+    status      TINYINT      NOT NULL DEFAULT 1      COMMENT '状态：1上架 0下架',
     deleted     TINYINT      NOT NULL DEFAULT 0      COMMENT '逻辑删除：0正常 1删除',
     created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updated_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',

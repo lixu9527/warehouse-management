@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.example.warehouse.common.ApiResponse;
 import com.example.warehouse.dto.ProductCreateRequest;
 import com.example.warehouse.dto.ProductVO;
+import com.example.warehouse.dto.StatusChangeRequest;
 import com.example.warehouse.dto.StockChangeRequest;
 import com.example.warehouse.entity.Product;
 import com.example.warehouse.entity.StockRecord;
@@ -35,6 +36,13 @@ public class ProductController {
     @GetMapping("/{id}")
     public ApiResponse<Product> get(@PathVariable Long id) {
         return ApiResponse.ok(productService.getById(id));
+    }
+
+    /** 9. 修改上下架状态（第 4 周新增） */
+    @PatchMapping("/{id}/status")
+    public ApiResponse<Product> changeStatus(@PathVariable Long id,
+                                             @Valid @RequestBody StatusChangeRequest req) {
+        return ApiResponse.ok(productService.changeStatus(id, req.getStatus()));
     }
 
     /** 8. 联表查询：商品列表带分类名称（第 4 周新增） */
