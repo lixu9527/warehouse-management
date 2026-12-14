@@ -18,7 +18,7 @@ public interface ProductMapper extends BaseMapper<Product> {
     @Select("SELECT p.*, c.name AS category_name " +
             "FROM product p " +
             "LEFT JOIN category c ON p.category_id = c.id " +
-            "WHERE p.deleted = 0 " +
+            "WHERE p.deleted = 0 AND (c.deleted = 0 OR c.deleted IS NULL) " +
             "ORDER BY p.id")
     List<ProductVO> selectWithCategory();
 }
