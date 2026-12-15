@@ -28,3 +28,12 @@ erDiagram
         INT after_stock
         VARCHAR operator
     }
+    SUPPLIER {
+        BIGINT id PK
+        VARCHAR name
+        VARCHAR contact_name
+        VARCHAR phone
+        TINYINT deleted
+        DATETIME created_at
+        DATETIME updated_at
+    }
