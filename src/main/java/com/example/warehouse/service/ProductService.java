@@ -3,6 +3,7 @@ package com.example.warehouse.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.warehouse.dto.ProductCreateRequest;
+import com.example.warehouse.dto.ProductVO;
 import com.example.warehouse.dto.StockChangeRequest;
 import com.example.warehouse.entity.Product;
 import com.example.warehouse.entity.StockRecord;
@@ -12,6 +13,8 @@ import com.example.warehouse.mapper.ProductMapper;
 import com.example.warehouse.mapper.StockRecordMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class ProductService {
@@ -34,6 +37,7 @@ public class ProductService {
         p.setUnit(req.getUnit());
         p.setPrice(req.getPrice());
         p.setStock(req.getStock() == null ? 0 : req.getStock());
+        p.setStatus(1); // 新增商品默认上架
         productMapper.insert(p);
         return p;
     }
@@ -45,6 +49,14 @@ public class ProductService {
             throw new ResourceNotFoundException("商品不存在，id=" + id);
         }
         return p;
+    }
+
+    /**
+     * 联表查询：商品列表带出分类名称（第 4 周新增）。
+     * 直接把 Mapper 的联表结果透出，Service 层不加额外业务逻辑。
+     */
+    public List<ProductVO> listWithCategory() {
+        return productMapper.selectWithCategory();
     }
 
     /** 分页查询 */
@@ -63,6 +75,20 @@ public class ProductService {
         p.setSpec(req.getSpec());
         p.setUnit(req.getUnit());
         p.setPrice(req.getPrice());
+        productMapper.updateById(p);
+        return p;
+    }
+
+    /**
+     * 修改商品上下架状态（第 4 周新增）。
+     * status 只允许 1（上架）或 0（下架）。
+     */
+    public Product changeStatus(Long id, Integer status) {
+        if (status == null || (status != 0 && status != 1)) {
+            throw new IllegalArgumentException("状态只能是 1(上架) 或 0(下架)");
+        }
+        Product p = getById(id);
+        p.setStatus(status);
         productMapper.updateById(p);
         return p;
     }
@@ -98,6 +124,10 @@ public class ProductService {
     @Transactional(rollbackFor = Exception.class)
     public StockRecord stockOut(Long productId, StockChangeRequest req) {
         Product p = getById(productId);
+        // 业务校验：已下架的商品不允许出库
+        if (Integer.valueOf(0).equals(p.getStatus())) {
+            throw new IllegalArgumentException("商品已下架，不能出库：id=" + productId);
+        }
         int before = p.getStock();
         if (before < req.getQuantity()) {
             throw new InsufficientStockException(

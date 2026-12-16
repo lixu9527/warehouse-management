@@ -58,11 +58,11 @@
             <version>2.6.0</version>
         </dependency>
 
-        <!-- H2 仅用于测试：内存库，MODE=MySQL 兼容 MySQL 语法 -->
+        <!-- H2：测试 + 演示模式（免 MySQL 内存库），MODE=MySQL 兼容 MySQL 语法 -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
-            <scope>test</scope>
+            <scope>runtime</scope>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
