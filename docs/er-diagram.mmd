@@ -37,3 +37,27 @@ erDiagram
         DATETIME created_at
         DATETIME updated_at
     }
+    STOCK_ORDER ||--o{ STOCK_ORDER_ITEM : "包含"
+    STOCK_ORDER ||--o{ STOCK_ORDER_COMMENT : "记录"
+
+    STOCK_ORDER {
+        BIGINT id PK
+        VARCHAR order_type
+        VARCHAR status
+    }
+
+    STOCK_ORDER_ITEM {
+        BIGINT id PK
+        BIGINT order_id FK
+        BIGINT product_id
+        INT quantity
+    }
+
+    STOCK_ORDER_COMMENT {
+        BIGINT id PK
+        BIGINT order_id FK
+        VARCHAR content
+        TINYINT deleted
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
