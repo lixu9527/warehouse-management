@@ -49,3 +49,27 @@ CREATE TABLE IF NOT EXISTS supplier (
     created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS stock_order (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    order_type VARCHAR(8) NOT NULL,
+    status VARCHAR(16) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS stock_order_item (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    order_id BIGINT NOT NULL,
+    product_id BIGINT NOT NULL,
+    quantity INT NOT NULL,
+    CONSTRAINT fk_stock_order_item_order FOREIGN KEY (order_id) REFERENCES stock_order(id)
+);
+
+CREATE TABLE IF NOT EXISTS stock_order_comment (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    order_id BIGINT NOT NULL,
+    content VARCHAR(500) NOT NULL,
+    deleted TINYINT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_stock_order_comment_order FOREIGN KEY (order_id) REFERENCES stock_order(id)
+);
