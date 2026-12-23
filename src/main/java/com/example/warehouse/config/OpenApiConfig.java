@@ -11,7 +11,9 @@ public class OpenApiConfig {
     public OpenAPI warehouseOpenAPI() {
         return new OpenAPI().info(new Info()
                 .title("库存出入库管理系统 API")
-                .version("1.0")
-                .description("第 3 周：MySQL + MyBatis-Plus + 分页 + 事务"));
+                .version("v1.0.0")
+                .description("第 5 周 v1.0.0：商品/分类/供应商/库存流水/出入库单与评论；" +
+                        "支持分页、条件查询、LEFT JOIN 关联查询、上下架状态、事务与库存不足校验。" +
+                        "统一响应 {code, message, data}，code=0 表示成功。"));
     }
 }

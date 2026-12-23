@@ -1,0 +1,59 @@
+{
+  "info": {
+    "name": "库存出入库管理系统 API v1.0.0",
+    "description": "27 个接口，统一响应 {code, message, data}；code=0 成功。启动服务后可直接使用，baseUrl 默认 http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "商品与库存",
+      "item": [
+        { "name": "1. 新增商品", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"无线鼠标\",\"sku\":\"MOUSE-001\",\"categoryId\":1,\"spec\":\"2.4G\",\"unit\":\"个\",\"price\":59.90,\"stock\":100}" }, "url": "{{baseUrl}}/api/products" } },
+        { "name": "2. 查询单个商品", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/1" } },
+        { "name": "3. 商品分页列表", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?pageNo=1&pageSize=10" } },
+        { "name": "4. 修改商品", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"无线鼠标 Pro\",\"sku\":\"MOUSE-001\",\"categoryId\":1,\"price\":69.90,\"stock\":100}" }, "url": "{{baseUrl}}/api/products/1" } },
+        { "name": "5. 逻辑删除商品", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/products/1" } },
+        { "name": "6. 入库", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"quantity\":20,\"operator\":\"admin\",\"remark\":\"采购入库\"}" }, "url": "{{baseUrl}}/api/products/1/stock-in" } },
+        { "name": "7. 出库（库存不足/下架校验）", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"quantity\":30,\"operator\":\"admin\",\"remark\":\"销售出库\"}" }, "url": "{{baseUrl}}/api/products/1/stock-out" } },
+        { "name": "8. 关联查询：商品+分类名", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/with-category" } },
+        { "name": "9. 上下架状态修改", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"status\":0}" }, "url": "{{baseUrl}}/api/products/1/status" } }
+      ]
+    },
+    {
+      "name": "库存流水",
+      "item": [
+        { "name": "10. 流水分页", "request": { "method": "GET", "url": "{{baseUrl}}/api/stock-records?pageNo=1&pageSize=10" } }
+      ]
+    },
+    {
+      "name": "供应商",
+      "item": [
+        { "name": "11. 新增供应商", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"华强电子\",\"contactName\":\"张伟\",\"phone\":\"13800138000\"}" }, "url": "{{baseUrl}}/api/suppliers" } },
+        { "name": "12. 供应商列表", "request": { "method": "GET", "url": "{{baseUrl}}/api/suppliers" } },
+        { "name": "13. 查询单个供应商", "request": { "method": "GET", "url": "{{baseUrl}}/api/suppliers/1" } },
+        { "name": "14. 修改供应商", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"华强电子科技\",\"contactName\":\"张伟\",\"phone\":\"13800138000\"}" }, "url": "{{baseUrl}}/api/suppliers/1" } },
+        { "name": "15. 逻辑删除供应商", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/suppliers/1" } }
+      ]
+    },
+    {
+      "name": "出入库单、明细与评论",
+      "item": [
+        { "name": "16. 创建单据", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"orderType\":\"IN\"}" }, "url": "{{baseUrl}}/api/stock-orders" } },
+        { "name": "17. 分页+条件查询", "request": { "method": "GET", "url": "{{baseUrl}}/api/stock-orders?pageNo=1&pageSize=10&orderType=IN&status=DRAFT" } },
+        { "name": "18. 单据详情", "request": { "method": "GET", "url": "{{baseUrl}}/api/stock-orders/1" } },
+        { "name": "19. 修改单据类型", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"orderType\":\"OUT\"}" }, "url": "{{baseUrl}}/api/stock-orders/1" } },
+        { "name": "20. 删除单据", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/stock-orders/1" } },
+        { "name": "21. 新增明细", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"productId\":1,\"quantity\":10}" }, "url": "{{baseUrl}}/api/stock-orders/1/items" } },
+        { "name": "22. 修改明细", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"productId\":2,\"quantity\":20}" }, "url": "{{baseUrl}}/api/stock-orders/1/items/1" } },
+        { "name": "23. 删除明细", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/stock-orders/1/items/1" } },
+        { "name": "24. 新增评论", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"content\":\"等待供应商确认发货\"}" }, "url": "{{baseUrl}}/api/stock-orders/1/comments" } },
+        { "name": "25. 修改评论", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"content\":\"已确认发货\"}" }, "url": "{{baseUrl}}/api/stock-orders/1/comments/1" } },
+        { "name": "26. 删除评论", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/stock-orders/1/comments/1" } },
+        { "name": "27. 确认单据", "request": { "method": "POST", "url": "{{baseUrl}}/api/stock-orders/1/confirm" } }
+      ]
+    }
+  ]
+}
