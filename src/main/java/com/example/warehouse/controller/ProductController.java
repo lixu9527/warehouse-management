@@ -38,19 +38,6 @@ public class ProductController {
         return ApiResponse.ok(productService.getById(id));
     }
 
-    /** 9. 修改上下架状态（第 4 周新增） */
-    @PatchMapping("/{id}/status")
-    public ApiResponse<Product> changeStatus(@PathVariable Long id,
-                                             @Valid @RequestBody StatusChangeRequest req) {
-        return ApiResponse.ok(productService.changeStatus(id, req.getStatus()));
-    }
-
-    /** 8. 联表查询：商品列表带分类名称（第 4 周新增） */
-    @GetMapping("/with-category")
-    public ApiResponse<List<ProductVO>> listWithCategory() {
-        return ApiResponse.ok(productService.listWithCategory());
-    }
-
     /** 3. 分页列表 */
     @GetMapping
     public ApiResponse<IPage<Product>> page(
@@ -85,5 +72,18 @@ public class ProductController {
     public ApiResponse<StockRecord> stockOut(@PathVariable Long id,
                                              @Valid @RequestBody StockChangeRequest req) {
         return ApiResponse.ok(productService.stockOut(id, req));
+    }
+
+    /** 8. 联表查询：商品列表带分类名称 */
+    @GetMapping("/with-category")
+    public ApiResponse<List<ProductVO>> listWithCategory() {
+        return ApiResponse.ok(productService.listWithCategory());
+    }
+
+    /** 9. 修改上下架状态 */
+    @PatchMapping("/{id}/status")
+    public ApiResponse<Product> changeStatus(@PathVariable Long id,
+                                             @Valid @RequestBody StatusChangeRequest req) {
+        return ApiResponse.ok(productService.changeStatus(id, req.getStatus()));
     }
 }
